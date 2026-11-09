@@ -1,0 +1,22 @@
+positive(x: int) => x > 0
+
+broken(x: int)
+requires r == 0
+returns r: int, flag: bool
+ensures temp == r
+uses temp, unused, typed: int
+{
+    temp = true + 1;
+    temp = x;
+    temp = false;
+    typed = missing;
+    if (x) { r = temp; }
+    while (true) invariant 7 { flag = true; }
+    assert positive(false);
+    assume forall(i: int | i + 1);
+}
+
+later() returns r: int {
+    r = absent();
+    r = 0;
+}

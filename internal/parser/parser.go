@@ -11,13 +11,24 @@ import (
 const maxDepth = 256
 
 type parser struct {
-	tokens      []lexer.Token
-	pos         int
-	depth       int
-	diagnostics []source.Diagnostic
+	tokens       []lexer.Token
+	pos          int
+	depth        int
+	diagnostics  []source.Diagnostic
+	semanticMode bool
 }
 
 func Parse(tokens []lexer.Token) (*ast.Program, []source.Diagnostic) {
+	return parse(tokens, false)
+}
+
+// ParseForCheck leaves expression type rules to the semantic checker, while
+// Parse preserves the syntactic expression categories required by HW2.
+func ParseForCheck(tokens []lexer.Token) (*ast.Program, []source.Diagnostic) {
+	return parse(tokens, true)
+}
+
+func parse(tokens []lexer.Token, semanticMode bool) (*ast.Program, []source.Diagnostic) {
 	end := source.Position{Line: 1, Column: 1}
 	if len(tokens) > 0 {
 		end = tokens[len(tokens)-1].Span.End
@@ -27,7 +38,7 @@ func Parse(tokens []lexer.Token) (*ast.Program, []source.Diagnostic) {
 		copy(copyOfTokens, tokens)
 		tokens = append(copyOfTokens, lexer.Token{Name: "EOF", Span: source.Span{Start: end, End: end}})
 	}
-	p := &parser{tokens: tokens}
+	p := &parser{tokens: tokens, semanticMode: semanticMode}
 	program := &ast.Program{
 		Node:         ast.Node{Kind: "Program", Span: source.Span{Start: p.current().Span.Start, End: end}},
 		Declarations: []ast.Declaration{},
@@ -206,18 +217,27 @@ func (p *parser) parseVariable(requireType bool) (ast.Variable, *source.Diagnost
 	if _, err := p.expect("COLON", "':' before a variable type"); err != nil {
 		return ast.Variable{}, err
 	}
-	typ, err := p.expect("TYPE_INT", "'int'")
-	if err != nil {
-		return ast.Variable{}, err
+	var typ lexer.Token
+	if p.semanticMode && p.at("IDENT") && p.current().Value == "bool" {
+		typ = p.advance()
+	} else {
+		description := "'int'"
+		if p.semanticMode {
+			description = "'int' or 'bool'"
+		}
+		typ, err = p.expect("TYPE_INT", description)
+		if err != nil {
+			return ast.Variable{}, err
+		}
 	}
-	variable.Type = "int"
+	variable.Type = typ.Value
 	variable.Span.End = typ.Span.End
 	if p.match("LBRACKET") {
 		end, err := p.expect("RBRACKET", "']' in array type")
 		if err != nil {
 			return ast.Variable{}, err
 		}
-		variable.Type = "int[]"
+		variable.Type += "[]"
 		variable.Span.End = end.Span.End
 	}
 	return variable, nil
@@ -251,7 +271,7 @@ func (p *parser) declarationAhead() bool {
 				return false
 			}
 			i++
-			if !is("TYPE_INT") {
+			if !is("TYPE_INT") && !(p.semanticMode && is("IDENT") && p.tokens[i].Value == "bool") {
 				return false
 			}
 			i++

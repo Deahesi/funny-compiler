@@ -39,7 +39,7 @@ func (p *parser) expression(context expressionContext) (ast.Expression, *source.
 	if err != nil {
 		return nil, err
 	}
-	if err := validateExpression(expression, context, 0); err != nil {
+	if err := p.validate(expression, context); err != nil {
 		return nil, err
 	}
 	return expression, nil
@@ -160,7 +160,7 @@ func (p *parser) parseIndices(array ast.Expression) (ast.Expression, *source.Dia
 			Node: node("Index", array.GetSpan().Start, end.Span.End), Array: array, Index: index,
 		}
 	}
-	if err := validateExpression(array, arithmetic, 0); err != nil {
+	if err := p.validate(array, arithmetic); err != nil {
 		return nil, err
 	}
 	return array, nil
@@ -190,6 +190,41 @@ func (p *parser) parseQuantifier() (ast.Expression, *source.Diagnostic) {
 		Node:     node("Quantifier", start.Span.Start, end.Span.End),
 		Operator: start.Value, Variable: variable, Body: body,
 	}, nil
+}
+
+func (p *parser) validate(expression ast.Expression, context expressionContext) *source.Diagnostic {
+	if p.semanticMode {
+		// Still enforce the resource limit on left-associated expression trees.
+		return validateDepth(expression, 0)
+	}
+	return validateExpression(expression, context, 0)
+}
+
+func validateDepth(expression ast.Expression, depth int) *source.Diagnostic {
+	if depth >= maxDepth {
+		return &source.Diagnostic{Span: expression.GetSpan(), Message: "maximum expression tree depth exceeded"}
+	}
+	var children []ast.Expression
+	switch n := expression.(type) {
+	case *ast.Binary:
+		children = []ast.Expression{n.Left, n.Right}
+	case *ast.Unary:
+		children = []ast.Expression{n.Operand}
+	case *ast.Group:
+		children = []ast.Expression{n.Expression}
+	case *ast.Call:
+		children = n.Arguments
+	case *ast.Index:
+		children = []ast.Expression{n.Array, n.Index}
+	case *ast.Quantifier:
+		children = []ast.Expression{n.Body}
+	}
+	for _, child := range children {
+		if err := validateDepth(child, depth+1); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 func comparisonOperator(operator string) bool {

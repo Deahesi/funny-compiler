@@ -6,9 +6,12 @@ type Node struct {
 	Kind      string      `json:"kind"`
 	Span      source.Span `json:"span"`
 	Synthetic bool        `json:"synthetic,omitempty"`
+	Type      *Type       `json:"type,omitempty"`
 }
 
 func (node Node) GetSpan() source.Span { return node.Span }
+func (node *Node) SetType(typ Type)    { node.Type = &typ }
+func (node Node) GetType() *Type       { return node.Type }
 
 type Declaration interface {
 	GetSpan() source.Span
@@ -22,6 +25,8 @@ type Statement interface {
 
 type Expression interface {
 	GetSpan() source.Span
+	SetType(Type)
+	GetType() *Type
 	expression()
 }
 
@@ -31,9 +36,10 @@ type Program struct {
 }
 
 type Variable struct {
-	Name string      `json:"name"`
-	Type string      `json:"type,omitempty"`
-	Span source.Span `json:"span"`
+	Name         string      `json:"name"`
+	Type         string      `json:"type,omitempty"`
+	Span         source.Span `json:"span"`
+	ResolvedType *Type       `json:"resolvedType,omitempty"`
 }
 
 type Function struct {

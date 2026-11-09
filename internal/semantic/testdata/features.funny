@@ -1,0 +1,31 @@
+positive(x: int) => x > 0
+
+pair(x: int) returns n: int, flag: bool {
+    n = x;
+    flag = positive(x);
+}
+
+exercise(x: int, b: bool, a: int[])
+requires x >= 0 and (b or not b)
+returns n: int, flag: bool, out: int[]
+ensures n >= x and flag == b and out[0] >= 0
+uses tmp, ok, buffer, count: int
+{
+    tmp, ok = pair(x);
+    buffer = a;
+    buffer[0] = -(x + 1) * 2 / 1;
+    count = buffer[0] - x;
+    if (b -> ok) {
+        n = tmp + count;
+        flag = b;
+    } else {
+        n = x;
+        flag = false;
+    }
+    while (count > 0) invariant count >= 0 {
+        count = count - 1;
+    }
+    assert forall(i: int | exists(j: int | j >= i));
+    assume positive(n) or not ok;
+    out = buffer;
+}

@@ -1,0 +1,15 @@
+[
+  "unknown name \"r\" (not declared before use)",
+  "unknown name \"temp\" (not declared before use)",
+  "left operand of +: expected int, got bool",
+  "assignment to temp: expected int, got bool",
+  "unknown name \"missing\" (not declared before use)",
+  "if condition: expected bool, got int",
+  "loop invariant: expected bool, got int",
+  "argument to positive: expected int, got bool",
+  "quantifier body: expected bool, got int",
+  "cannot infer type of local \"unused\": no valid assignment",
+  "result \"r\" is not assigned on every path",
+  "result \"flag\" is not assigned on every path",
+  "unknown function \"absent\" (not declared before use)"
+]

@@ -10,6 +10,6 @@ func NewRootCommand() *cobra.Command {
 		SilenceErrors: true,
 		SilenceUsage:  true,
 	}
-	cmd.AddCommand(newDFACommand(), newParseCommand())
+	cmd.AddCommand(newDFACommand(), newParseCommand(), newCheckCommand())
 	return cmd
 }
