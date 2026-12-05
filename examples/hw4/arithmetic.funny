@@ -1,0 +1,5 @@
+compute(x: int) returns r: int uses a, dead {
+    a = 2 + 3 * 4;
+    dead = a + 100;
+    r = (x + 0) * 1 + a;
+}

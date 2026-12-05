@@ -1,0 +1,709 @@
+{
+  "before": {
+    "functions": [
+      {
+        "name": "compute",
+        "parameters": [
+          "v:x"
+        ],
+        "results": [
+          {
+            "kind": "int"
+          }
+        ],
+        "types": {
+          "t0": {
+            "kind": "int"
+          },
+          "t1": {
+            "kind": "int"
+          },
+          "t2": {
+            "kind": "int"
+          },
+          "t3": {
+            "kind": "int"
+          },
+          "t4": {
+            "kind": "int"
+          },
+          "t5": {
+            "kind": "int"
+          },
+          "v:a": {
+            "kind": "int"
+          },
+          "v:dead": {
+            "kind": "int"
+          },
+          "v:r": {
+            "kind": "int"
+          },
+          "v:x": {
+            "kind": "int"
+          }
+        },
+        "blocks": [
+          {
+            "label": "b0",
+            "instructions": [
+              {
+                "op": "binary",
+                "dests": [
+                  "t0"
+                ],
+                "args": [
+                  {
+                    "kind": "int",
+                    "value": "3"
+                  },
+                  {
+                    "kind": "int",
+                    "value": "4"
+                  }
+                ],
+                "operator": "*",
+                "span": {
+                  "start": {
+                    "offset": 58,
+                    "line": 2,
+                    "column": 13
+                  },
+                  "end": {
+                    "offset": 63,
+                    "line": 2,
+                    "column": 18
+                  }
+                }
+              },
+              {
+                "op": "binary",
+                "dests": [
+                  "t1"
+                ],
+                "args": [
+                  {
+                    "kind": "int",
+                    "value": "2"
+                  },
+                  {
+                    "kind": "ref",
+                    "value": "t0"
+                  }
+                ],
+                "operator": "+",
+                "span": {
+                  "start": {
+                    "offset": 54,
+                    "line": 2,
+                    "column": 9
+                  },
+                  "end": {
+                    "offset": 63,
+                    "line": 2,
+                    "column": 18
+                  }
+                }
+              },
+              {
+                "op": "move",
+                "dests": [
+                  "v:a"
+                ],
+                "args": [
+                  {
+                    "kind": "ref",
+                    "value": "t1"
+                  }
+                ],
+                "span": {
+                  "start": {
+                    "offset": 50,
+                    "line": 2,
+                    "column": 5
+                  },
+                  "end": {
+                    "offset": 64,
+                    "line": 2,
+                    "column": 19
+                  }
+                }
+              },
+              {
+                "op": "binary",
+                "dests": [
+                  "t2"
+                ],
+                "args": [
+                  {
+                    "kind": "ref",
+                    "value": "v:a"
+                  },
+                  {
+                    "kind": "int",
+                    "value": "100"
+                  }
+                ],
+                "operator": "+",
+                "span": {
+                  "start": {
+                    "offset": 76,
+                    "line": 3,
+                    "column": 12
+                  },
+                  "end": {
+                    "offset": 83,
+                    "line": 3,
+                    "column": 19
+                  }
+                }
+              },
+              {
+                "op": "move",
+                "dests": [
+                  "v:dead"
+                ],
+                "args": [
+                  {
+                    "kind": "ref",
+                    "value": "t2"
+                  }
+                ],
+                "span": {
+                  "start": {
+                    "offset": 69,
+                    "line": 3,
+                    "column": 5
+                  },
+                  "end": {
+                    "offset": 84,
+                    "line": 3,
+                    "column": 20
+                  }
+                }
+              },
+              {
+                "op": "binary",
+                "dests": [
+                  "t3"
+                ],
+                "args": [
+                  {
+                    "kind": "ref",
+                    "value": "v:x"
+                  },
+                  {
+                    "kind": "int",
+                    "value": "0"
+                  }
+                ],
+                "operator": "+",
+                "span": {
+                  "start": {
+                    "offset": 94,
+                    "line": 4,
+                    "column": 10
+                  },
+                  "end": {
+                    "offset": 99,
+                    "line": 4,
+                    "column": 15
+                  }
+                }
+              },
+              {
+                "op": "binary",
+                "dests": [
+                  "t4"
+                ],
+                "args": [
+                  {
+                    "kind": "ref",
+                    "value": "t3"
+                  },
+                  {
+                    "kind": "int",
+                    "value": "1"
+                  }
+                ],
+                "operator": "*",
+                "span": {
+                  "start": {
+                    "offset": 93,
+                    "line": 4,
+                    "column": 9
+                  },
+                  "end": {
+                    "offset": 104,
+                    "line": 4,
+                    "column": 20
+                  }
+                }
+              },
+              {
+                "op": "binary",
+                "dests": [
+                  "t5"
+                ],
+                "args": [
+                  {
+                    "kind": "ref",
+                    "value": "t4"
+                  },
+                  {
+                    "kind": "ref",
+                    "value": "v:a"
+                  }
+                ],
+                "operator": "+",
+                "span": {
+                  "start": {
+                    "offset": 93,
+                    "line": 4,
+                    "column": 9
+                  },
+                  "end": {
+                    "offset": 108,
+                    "line": 4,
+                    "column": 24
+                  }
+                }
+              },
+              {
+                "op": "move",
+                "dests": [
+                  "v:r"
+                ],
+                "args": [
+                  {
+                    "kind": "ref",
+                    "value": "t5"
+                  }
+                ],
+                "span": {
+                  "start": {
+                    "offset": 89,
+                    "line": 4,
+                    "column": 5
+                  },
+                  "end": {
+                    "offset": 109,
+                    "line": 4,
+                    "column": 25
+                  }
+                }
+              }
+            ],
+            "terminator": {
+              "op": "return",
+              "args": [
+                {
+                  "kind": "ref",
+                  "value": "v:r"
+                }
+              ]
+            }
+          }
+        ],
+        "contracts": [
+          {
+            "kind": "requires",
+            "block": "b0",
+            "expression": {
+              "kind": "Boolean",
+              "span": {
+                "start": {
+                  "offset": 16,
+                  "line": 1,
+                  "column": 17
+                },
+                "end": {
+                  "offset": 16,
+                  "line": 1,
+                  "column": 17
+                }
+              },
+              "synthetic": true,
+              "type": {
+                "kind": "bool"
+              },
+              "value": true
+            }
+          },
+          {
+            "kind": "ensures",
+            "block": "",
+            "expression": {
+              "kind": "Boolean",
+              "span": {
+                "start": {
+                  "offset": 31,
+                  "line": 1,
+                  "column": 32
+                },
+                "end": {
+                  "offset": 31,
+                  "line": 1,
+                  "column": 32
+                }
+              },
+              "synthetic": true,
+              "type": {
+                "kind": "bool"
+              },
+              "value": false
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "after": {
+    "functions": [
+      {
+        "name": "compute",
+        "parameters": [
+          "v:x"
+        ],
+        "results": [
+          {
+            "kind": "int"
+          }
+        ],
+        "types": {
+          "t0": {
+            "kind": "int"
+          },
+          "t1": {
+            "kind": "int"
+          },
+          "t2": {
+            "kind": "int"
+          },
+          "t3": {
+            "kind": "int"
+          },
+          "t4": {
+            "kind": "int"
+          },
+          "t5": {
+            "kind": "int"
+          },
+          "v:a": {
+            "kind": "int"
+          },
+          "v:dead": {
+            "kind": "int"
+          },
+          "v:r": {
+            "kind": "int"
+          },
+          "v:x": {
+            "kind": "int"
+          }
+        },
+        "blocks": [
+          {
+            "label": "b0",
+            "instructions": [
+              {
+                "op": "move",
+                "dests": [
+                  "t3"
+                ],
+                "args": [
+                  {
+                    "kind": "ref",
+                    "value": "v:x"
+                  }
+                ],
+                "span": {
+                  "start": {
+                    "offset": 94,
+                    "line": 4,
+                    "column": 10
+                  },
+                  "end": {
+                    "offset": 99,
+                    "line": 4,
+                    "column": 15
+                  }
+                }
+              },
+              {
+                "op": "move",
+                "dests": [
+                  "t4"
+                ],
+                "args": [
+                  {
+                    "kind": "ref",
+                    "value": "t3"
+                  }
+                ],
+                "span": {
+                  "start": {
+                    "offset": 93,
+                    "line": 4,
+                    "column": 9
+                  },
+                  "end": {
+                    "offset": 104,
+                    "line": 4,
+                    "column": 20
+                  }
+                }
+              },
+              {
+                "op": "binary",
+                "dests": [
+                  "t5"
+                ],
+                "args": [
+                  {
+                    "kind": "ref",
+                    "value": "t4"
+                  },
+                  {
+                    "kind": "int",
+                    "value": "14"
+                  }
+                ],
+                "operator": "+",
+                "span": {
+                  "start": {
+                    "offset": 93,
+                    "line": 4,
+                    "column": 9
+                  },
+                  "end": {
+                    "offset": 108,
+                    "line": 4,
+                    "column": 24
+                  }
+                }
+              },
+              {
+                "op": "move",
+                "dests": [
+                  "v:r"
+                ],
+                "args": [
+                  {
+                    "kind": "ref",
+                    "value": "t5"
+                  }
+                ],
+                "span": {
+                  "start": {
+                    "offset": 89,
+                    "line": 4,
+                    "column": 5
+                  },
+                  "end": {
+                    "offset": 109,
+                    "line": 4,
+                    "column": 25
+                  }
+                }
+              }
+            ],
+            "terminator": {
+              "op": "return",
+              "args": [
+                {
+                  "kind": "ref",
+                  "value": "v:r"
+                }
+              ]
+            }
+          }
+        ],
+        "contracts": [
+          {
+            "kind": "requires",
+            "block": "b0",
+            "expression": {
+              "kind": "Boolean",
+              "span": {
+                "start": {
+                  "offset": 16,
+                  "line": 1,
+                  "column": 17
+                },
+                "end": {
+                  "offset": 16,
+                  "line": 1,
+                  "column": 17
+                }
+              },
+              "synthetic": true,
+              "type": {
+                "kind": "bool"
+              },
+              "value": true
+            }
+          },
+          {
+            "kind": "ensures",
+            "block": "",
+            "expression": {
+              "kind": "Boolean",
+              "span": {
+                "start": {
+                  "offset": 31,
+                  "line": 1,
+                  "column": 32
+                },
+                "end": {
+                  "offset": 31,
+                  "line": 1,
+                  "column": 32
+                }
+              },
+              "synthetic": true,
+              "type": {
+                "kind": "bool"
+              },
+              "value": false
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "beforeAnalysis": [
+    {
+      "name": "compute",
+      "cfg": {
+        "successors": {
+          "b0": []
+        },
+        "predecessors": {
+          "b0": []
+        }
+      },
+      "liveness": {
+        "in": {
+          "b0": [
+            "v:x"
+          ]
+        },
+        "out": {
+          "b0": []
+        }
+      },
+      "allocation": {
+        "edges": {
+          "t0": [
+            "v:x"
+          ],
+          "t1": [
+            "v:x"
+          ],
+          "t2": [
+            "v:a",
+            "v:x"
+          ],
+          "t3": [
+            "v:a"
+          ],
+          "t4": [
+            "v:a"
+          ],
+          "t5": [],
+          "v:a": [
+            "t2",
+            "t3",
+            "t4",
+            "v:dead",
+            "v:x"
+          ],
+          "v:dead": [
+            "v:a",
+            "v:x"
+          ],
+          "v:r": [],
+          "v:x": [
+            "t0",
+            "t1",
+            "t2",
+            "v:a",
+            "v:dead"
+          ]
+        },
+        "colors": {
+          "t0": 0,
+          "t1": 0,
+          "t2": 2,
+          "t3": 1,
+          "t4": 1,
+          "t5": 0,
+          "v:a": 0,
+          "v:dead": 2,
+          "v:r": 0,
+          "v:x": 1
+        },
+        "colorCount": 3
+      },
+      "metrics": {
+        "instructions": 10,
+        "temporaries": 6,
+        "blocks": 1,
+        "colors": 3
+      }
+    }
+  ],
+  "afterAnalysis": [
+    {
+      "name": "compute",
+      "cfg": {
+        "successors": {
+          "b0": []
+        },
+        "predecessors": {
+          "b0": []
+        }
+      },
+      "liveness": {
+        "in": {
+          "b0": [
+            "v:x"
+          ]
+        },
+        "out": {
+          "b0": []
+        }
+      },
+      "allocation": {
+        "edges": {
+          "t3": [],
+          "t4": [],
+          "t5": [],
+          "v:r": [],
+          "v:x": []
+        },
+        "colors": {
+          "t3": 0,
+          "t4": 0,
+          "t5": 0,
+          "v:r": 0,
+          "v:x": 0
+        },
+        "colorCount": 1
+      },
+      "metrics": {
+        "instructions": 5,
+        "temporaries": 3,
+        "blocks": 1,
+        "colors": 1
+      }
+    }
+  ],
+  "options": {
+    "constants": true,
+    "algebra": true,
+    "dce": true
+  },
+  "diagnostics": []
+}

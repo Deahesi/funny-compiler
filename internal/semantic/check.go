@@ -22,6 +22,7 @@ type scope struct {
 }
 
 func newScope(parent *scope) *scope { return &scope{parent: parent, names: map[string]*symbol{}} }
+
 func (s *scope) lookup(name string) *symbol {
 	for ; s != nil; s = s.parent {
 		if symbol := s.names[name]; symbol != nil {
@@ -31,8 +32,6 @@ func (s *scope) lookup(name string) *symbol {
 	return nil
 }
 
-// Flow state is separate from symbol types: types are fixed by the first valid
-// assignment in source order, but initialization must hold on every path.
 type flow map[*symbol]bool
 
 func (f flow) clone() flow {

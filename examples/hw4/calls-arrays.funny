@@ -1,0 +1,11 @@
+pair(x: int) returns first: int, positive: bool {
+    first = x + 1;
+    positive = x > 0;
+}
+
+update(a: int[], x: int) returns out: int[], flag: bool uses value {
+    value, flag = pair(x);
+    out = a;
+    out[0] = value;
+    assert flag or x <= 0;
+}
