@@ -1,0 +1,40 @@
+pan: ltl formula p4
+
+(Spin Version 6.5.2 -- 6 December 2019)
+
+Full statespace search for:
+	never claim         	+ (p4)
+	assertion violations	+ (if within scope of claim)
+	acceptance   cycles 	+ (fairness disabled)
+	invalid end states	- (disabled by never claim)
+
+State-vector 52 byte, depth reached 5763, errors: 0
+    15542 states, stored (19707 visited)
+    11525 states, matched
+    31232 transitions (= visited+matched)
+     7737 atomic steps
+hash conflicts:         2 (resolved)
+
+Stats on memory usage (in Megabytes):
+    1.186	equivalent memory usage for states (stored*(State-vector + overhead))
+    1.062	actual memory usage for states (compression: 89.57%)
+         	state-vector as stored = 44 byte + 28 byte overhead
+  128.000	memory used for hash table (-w24)
+    0.534	memory used for DFS stack (-m10000)
+  129.511	total actual memory usage
+
+
+unreached in proctype Client
+	big_nored.pml:69, state 36, "-end-"
+	(1 of 36 states)
+unreached in proctype Server
+	big_nored.pml:81, state 14, "-end-"
+	(1 of 14 states)
+unreached in claim p4
+	_spin_nvr.tmp:37, state 13, "-end-"
+	(1 of 13 states)
+
+pan: elapsed time 0.01 seconds
+real 0.25
+user 0.01
+sys 0.02

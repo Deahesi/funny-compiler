@@ -1,0 +1,32 @@
+ltl p1: [] ((! (acked)) || (pending))
+ltl p2: [] ((! ((cstate==0))) || (! (pending)))
+ltl p3: [] (! (err))
+ltl p4: [] ((! (pending)) || (<> ((acked) || (timed_out))))
+ltl p5: [] ((! (pending)) || (<> (acked)))
+starting claim 2
+Never claim moves to line 4	[(1)]
+  2:	proc  1 (Server:1) protocol_broken.pml:77 (state 5)	[(((cstate==0)&&empty(req_ch)))]
+		queue 1 (req_ch): 
+  3:	proc  1 (Server:1) protocol_broken.pml:77 (state 6)	[ack_ch!MSG]
+		queue 1 (req_ch): 
+		queue 2 (ack_ch): [MSG]
+  3:	proc  1 (Server:1) protocol_broken.pml:77 (state 7)	[acked = 1]
+		queue 1 (req_ch): 
+		queue 2 (ack_ch): [MSG]
+		acked = 1
+spin: _spin_nvr.tmp:3, Error: assertion violated
+spin: text of failed assertion: assert(!(!((!(acked)||pending))))
+Never claim moves to line 3	[assert(!(!((!(acked)||pending))))]
+spin: trail ends after 4 steps
+#processes: 2
+		queue 1 (req_ch): 
+		queue 2 (ack_ch): [MSG]
+		pending = 0
+		acked = 1
+		timed_out = 0
+		err = 0
+		cstate = 0
+  4:	proc  1 (Server:1) protocol_broken.pml:72 (state 11)
+  4:	proc  0 (Client:1) protocol_broken.pml:41 (state 33)
+  4:	proc  - (p1:1) _spin_nvr.tmp:2 (state 6)
+2 processes created

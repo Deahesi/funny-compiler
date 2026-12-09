@@ -8,6 +8,8 @@
 
 [HW4: IR, CFG, оптимизации, живость и раскраска](reports/HW4.md).
 
+[HW5: темпоральные спецификации и проверка моделей (Spin)](reports/HW5.md).
+
 ## Инструкция
 
 Выполняйте команды из папки `compiler/`.
@@ -45,6 +47,24 @@ go run ./cmd/compiler ir examples/hw4/arithmetic.funny -o /tmp/ir.json
 
 # Отключить оптимизации
 go run ./cmd/compiler ir examples/hw4/arithmetic.funny --opt=false
+```
+
+### HW5: проверка моделей (Spin)
+
+Требуется Spin (`brew install spin`). Полный прогон — обе модели (`examples/hw5/protocol.pml`,
+`protocol_broken.pml`) × 5 LTL-свойств, трейлы контрпримеров, справедливость `-f` и эксперименты
+с опциями (POR / `-DNOREDUCE` / `-DBITSTATE`):
+
+```sh
+sh examples/hw5/run.sh        # отчёты прогонов — в examples/hw5/logs/
+```
+
+Ручной запуск одного свойства:
+
+```sh
+cd examples/hw5
+spin -a protocol.pml && cc -O2 -o pan pan.c && ./pan -a -N p5
+spin -t -p -g protocol.pml    # разбор контрпримера
 ```
 
 ## Важная информация

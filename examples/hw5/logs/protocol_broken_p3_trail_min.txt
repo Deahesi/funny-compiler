@@ -1,0 +1,96 @@
+ltl p1: [] ((! (acked)) || (pending))
+ltl p2: [] ((! ((cstate==0))) || (! (pending)))
+ltl p3: [] (! (err))
+ltl p4: [] ((! (pending)) || (<> ((acked) || (timed_out))))
+ltl p5: [] ((! (pending)) || (<> (acked)))
+starting claim 4
+  1:	proc  0 (Client:1) protocol_broken.pml:43 (state 1)	[((cstate==0))]
+  2:	proc  0 (Client:1) protocol_broken.pml:44 (state 2)	[req_ch!MSG]
+		queue 1 (req_ch): [MSG]
+  2:	proc  0 (Client:1) protocol_broken.pml:45 (state 3)	[pending = 1]
+		queue 1 (req_ch): [MSG]
+		pending = 1
+  2:	proc  0 (Client:1) protocol_broken.pml:46 (state 4)	[timed_out = 0]
+		queue 1 (req_ch): [MSG]
+		pending = 1
+  2:	proc  0 (Client:1) protocol_broken.pml:47 (state 5)	[retries = 0]
+		queue 1 (req_ch): [MSG]
+		pending = 1
+  2:	proc  0 (Client:1) protocol_broken.pml:48 (state 6)	[cstate = 1]
+		queue 1 (req_ch): [MSG]
+		pending = 1
+		cstate = 1
+  3:	proc  1 (Server:1) protocol_broken.pml:79 (state 9)	[req_ch?MSG]
+		queue 1 (req_ch): 
+  4:	proc  1 (Server:1) protocol_broken.pml:79 (state 10)	[(1)]
+		queue 1 (req_ch): 
+  5:	proc  0 (Client:1) protocol_broken.pml:54 (state 14)	[(timeout)]
+		queue 1 (req_ch): 
+  6:	proc  0 (Client:1) protocol_broken.pml:56 (state 15)	[((retries<3))]
+		queue 1 (req_ch): 
+  7:	proc  0 (Client:1) protocol_broken.pml:57 (state 16)	[retries = (retries+1)]
+		queue 1 (req_ch): 
+  8:	proc  0 (Client:1) protocol_broken.pml:57 (state 17)	[req_ch!MSG]
+		queue 1 (req_ch): [MSG]
+  9:	proc  1 (Server:1) protocol_broken.pml:79 (state 9)	[req_ch?MSG]
+		queue 1 (req_ch): 
+ 10:	proc  1 (Server:1) protocol_broken.pml:79 (state 10)	[(1)]
+		queue 1 (req_ch): 
+ 11:	proc  0 (Client:1) protocol_broken.pml:54 (state 14)	[(timeout)]
+		queue 1 (req_ch): 
+ 12:	proc  0 (Client:1) protocol_broken.pml:56 (state 15)	[((retries<3))]
+		queue 1 (req_ch): 
+ 13:	proc  0 (Client:1) protocol_broken.pml:57 (state 16)	[retries = (retries+1)]
+		queue 1 (req_ch): 
+ 14:	proc  0 (Client:1) protocol_broken.pml:57 (state 17)	[req_ch!MSG]
+		queue 1 (req_ch): [MSG]
+ 15:	proc  1 (Server:1) protocol_broken.pml:79 (state 9)	[req_ch?MSG]
+		queue 1 (req_ch): 
+ 16:	proc  1 (Server:1) protocol_broken.pml:79 (state 10)	[(1)]
+		queue 1 (req_ch): 
+ 17:	proc  0 (Client:1) protocol_broken.pml:54 (state 14)	[(timeout)]
+		queue 1 (req_ch): 
+ 18:	proc  0 (Client:1) protocol_broken.pml:56 (state 15)	[((retries<3))]
+		queue 1 (req_ch): 
+ 19:	proc  0 (Client:1) protocol_broken.pml:57 (state 16)	[retries = (retries+1)]
+		queue 1 (req_ch): 
+ 20:	proc  0 (Client:1) protocol_broken.pml:57 (state 17)	[req_ch!MSG]
+		queue 1 (req_ch): [MSG]
+ 21:	proc  1 (Server:1) protocol_broken.pml:79 (state 9)	[req_ch?MSG]
+		queue 1 (req_ch): 
+ 22:	proc  1 (Server:1) protocol_broken.pml:79 (state 10)	[(1)]
+		queue 1 (req_ch): 
+ 23:	proc  0 (Client:1) protocol_broken.pml:54 (state 14)	[(timeout)]
+		queue 1 (req_ch): 
+ 24:	proc  0 (Client:1) protocol_broken.pml:58 (state 19)	[((retries>=3))]
+		queue 1 (req_ch): 
+ 25:	proc  0 (Client:1) protocol_broken.pml:60 (state 20)	[timed_out = 1]
+		queue 1 (req_ch): 
+		timed_out = 1
+ 25:	proc  0 (Client:1) protocol_broken.pml:60 (state 21)	[pending = 0]
+		queue 1 (req_ch): 
+		pending = 0
+		timed_out = 1
+ 25:	proc  0 (Client:1) protocol_broken.pml:61 (state 22)	[cstate = 0]
+		queue 1 (req_ch): 
+		pending = 0
+		timed_out = 1
+		cstate = 0
+ 25:	proc  0 (Client:1) protocol_broken.pml:61 (state 23)	[err = 1]
+		queue 1 (req_ch): 
+		pending = 0
+		timed_out = 1
+		err = 1
+		cstate = 0
+spin: trail ends after 25 steps
+#processes: 2
+		queue 1 (req_ch): 
+		pending = 0
+		acked = 0
+		timed_out = 1
+		err = 1
+		cstate = 0
+ 25:	proc  1 (Server:1) protocol_broken.pml:72 (state 11)
+ 25:	proc  0 (Client:1) protocol_broken.pml:41 (state 33)
+ 25:	proc  - (p3:1) _spin_nvr.tmp:20 (state 6)
+2 processes created
