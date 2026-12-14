@@ -1,0 +1,15 @@
+gcd(a: int, b: int)
+requires a > 0 and b > 0
+returns z: int
+ensures z > 0 and exists (k: int | k * z == a) and exists (k: int | k * z == b) and forall (t: int | t > 0 and exists (k: int | k * t == a) and exists (k: int | k * t == b) -> t <= z)
+uses x, y
+{
+    x = a;
+    y = b;
+    while (x != y) invariant x > 0 and y > 0 {
+        assert x > 0 and y > 0;
+        if (x > y) x = x - y;
+        else y = y - x;
+    }
+    z = x;
+}

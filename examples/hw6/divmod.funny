@@ -1,0 +1,13 @@
+divmod(a: int, b: int)
+requires a >= 0 and b > 0
+returns q: int, r: int
+ensures q * b + r == a and r >= 0 and r < b
+{
+    q = 0;
+    r = a;
+    while (r >= b) invariant q * b + r == a and r >= 0 {
+        assert q * b + r == a and r >= 0;
+        r = r - b;
+        q = q + 1;
+    }
+}

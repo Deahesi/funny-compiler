@@ -1,0 +1,11 @@
+sign(x: int)
+requires true
+returns s: int
+ensures (x < 0 and s == -1) or (x == 0 and s == 0) or (x > 0 and s == 1)
+{
+    if (x < 0) s = -1;
+    else {
+        if (x == 0) s = 0;
+        else s = 1;
+    }
+}

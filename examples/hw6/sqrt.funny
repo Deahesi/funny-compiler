@@ -1,0 +1,11 @@
+sqrt(n: int)
+requires n >= 0
+returns i: int
+ensures i * i <= n and (i + 1) * (i + 1) > n
+{
+    i = 0;
+    while ((i + 1) * (i + 1) <= n) invariant i >= 0 and i * i <= n {
+        assert i * i <= n;
+        i = i + 1;
+    }
+}
