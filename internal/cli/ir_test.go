@@ -70,6 +70,27 @@ func TestIRCommand(t *testing.T) {
 	}
 }
 
+func TestIRLengthExample(t *testing.T) {
+	cmd := NewRootCommand()
+	var out, stderr strings.Builder
+	cmd.SetOut(&out)
+	cmd.SetErr(&stderr)
+	cmd.SetArgs([]string{"ir", filepath.Join("..", "..", "examples", "hw4", "arrays-length.funny")})
+	if err := cmd.Execute(); err != nil {
+		t.Fatal(err)
+	}
+	var raw map[string]json.RawMessage
+	if err := json.Unmarshal([]byte(out.String()), &raw); err != nil {
+		t.Fatal(err)
+	}
+	if string(raw["diagnostics"]) != "[]" || stderr.Len() != 0 {
+		t.Fatal("unexpected diagnostics", out.String(), stderr.String())
+	}
+	if !strings.Contains(out.String(), `"op": "length"`) {
+		t.Fatal("missing length instruction")
+	}
+}
+
 func TestIROptimizationsDisabled(t *testing.T) {
 	cmd := NewRootCommand()
 	var out strings.Builder

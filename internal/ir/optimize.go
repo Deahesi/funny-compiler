@@ -1,7 +1,5 @@
 package ir
 
-import "math/big"
-
 type Options struct {
 	Constants bool `json:"constants"`
 	Algebra   bool `json:"algebra"`
@@ -98,96 +96,53 @@ func simplify(op string, args []Operand) (Operand, bool) {
 	return Operand{}, false
 }
 
-// fold uses arbitrary precision and truncating division. Division by zero is
-// deliberately left in IR, where it remains an observable runtime error.
+// fold performs exact int32 constant folding. Overflow and division by zero
+// are deliberately left in IR, where they remain observable runtime errors.
 func fold(op string, args []Operand) (Operand, bool) {
 	for _, a := range args {
 		if a.Kind == "ref" {
 			return Operand{}, false
 		}
 	}
-	a := args[0]
-	if len(args) == 1 {
-		if op == "not" && a.Kind == "bool" {
-			return Bool(a.Value != "true"), true
-		}
-		if op == "-" && a.Kind == "int" {
-			x, ok := new(big.Int).SetString(a.Value, 10)
-			if ok {
-				return Int(x.Neg(x).String()), true
-			}
-		}
-		return Operand{}, false
-	}
-	b := args[1]
-	if a.Kind == "bool" && b.Kind == "bool" {
-		x, y := a.Value == "true", b.Value == "true"
-		switch op {
-		case "and":
-			return Bool(x && y), true
-		case "or":
-			return Bool(x || y), true
-		case "->":
-			return Bool(!x || y), true
-		case "==":
-			return Bool(x == y), true
-		case "!=":
-			return Bool(x != y), true
-		}
-	}
-	if a.Kind != "int" || b.Kind != "int" {
-		return Operand{}, false
-	}
-	x, ok := new(big.Int).SetString(a.Value, 10)
-	if !ok {
-		return Operand{}, false
-	}
-	y, ok := new(big.Int).SetString(b.Value, 10)
-	if !ok {
-		return Operand{}, false
-	}
-	z := new(big.Int)
-	switch op {
-	case "+":
-		z.Add(x, y)
-	case "-":
-		z.Sub(x, y)
-	case "*":
-		z.Mul(x, y)
-	case "/":
-		if y.Sign() == 0 {
-			return Operand{}, false
-		}
-		z.Quo(x, y)
-	case "==":
-		return Bool(x.Cmp(y) == 0), true
-	case "!=":
-		return Bool(x.Cmp(y) != 0), true
-	case "<":
-		return Bool(x.Cmp(y) < 0), true
-	case "<=":
-		return Bool(x.Cmp(y) <= 0), true
-	case ">":
-		return Bool(x.Cmp(y) > 0), true
-	case ">=":
-		return Bool(x.Cmp(y) >= 0), true
+	var (
+		value Operand
+		trap  string
+		ok    bool
+	)
+	switch len(args) {
+	case 1:
+		value, trap, ok = evalUnary(op, args[0])
+	case 2:
+		value, trap, ok = evalBinary(op, args[0], args[1])
 	default:
 		return Operand{}, false
 	}
-	return Int(z.String()), true
+	if !ok || trap != "" {
+		return Operand{}, false
+	}
+	return value, true
 }
 
 func removable(i Instruction) bool {
 	switch i.Op {
-	case "move", "unary":
+	case "move", "length":
 		return true
-	case "binary":
-		if i.Operator != "/" {
+	case "unary":
+		if i.Operator == "not" {
 			return true
 		}
-		if i.Args[1].Kind == "int" {
-			x, ok := new(big.Int).SetString(i.Args[1].Value, 10)
-			return ok && x.Sign() != 0
+		if i.Operator == "-" {
+			_, ok := fold(i.Operator, i.Args)
+			return ok
+		}
+		return false
+	case "binary":
+		switch i.Operator {
+		case "==", "!=", "<", "<=", ">", ">=", "and", "or", "->":
+			return true
+		case "+", "-", "*", "/":
+			_, ok := fold(i.Operator, i.Args)
+			return ok
 		}
 	}
 	// Calls, checks and potentially trapping array operations are observable.

@@ -129,6 +129,20 @@ func (c *checker) call(n *ast.Call, s *scope, state flow) ast.Type {
 	}
 	symbol := s.lookup(n.Name)
 	if symbol == nil {
+		if n.Name == "length" {
+			if len(arguments) != 1 {
+				c.report(n.Span, "call to %q expects 1 argument(s), got %d", n.Name, len(arguments))
+				return ast.ErrorType
+			}
+			if arguments[0].Kind == "error" {
+				return ast.ErrorType
+			}
+			if arguments[0].Kind != "array" {
+				c.report(n.Arguments[0].GetSpan(), "length expects 1 array argument")
+				return ast.ErrorType
+			}
+			return ast.IntType
+		}
 		c.report(n.Span, "unknown function %q (not declared before use)", n.Name)
 		return ast.ErrorType
 	}

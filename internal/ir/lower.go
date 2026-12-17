@@ -12,6 +12,7 @@ type builder struct {
 	f           *Function
 	block       *Block
 	temp        int
+	declared    map[string]bool
 	diagnostics []source.Diagnostic
 }
 
@@ -25,9 +26,18 @@ func Generate(p *ast.Program) (*Program, []source.Diagnostic) {
 		return nil, ds
 	}
 	out := &Program{Functions: []*Function{}}
+	declared := map[string]bool{}
+	for _, decl := range p.Declarations {
+		switch n := decl.(type) {
+		case *ast.Function:
+			declared[n.Name] = true
+		case *ast.Formula:
+			declared[n.Name] = true
+		}
+	}
 	diagnostics := []source.Diagnostic{}
 	for _, decl := range p.Declarations {
-		b := &builder{f: &Function{Types: map[string]ast.Type{}, Parameters: []string{}, Results: []ast.Type{}, Blocks: []*Block{}}}
+		b := &builder{declared: declared, f: &Function{Types: map[string]ast.Type{}, Parameters: []string{}, Results: []ast.Type{}, Blocks: []*Block{}}}
 		b.block = b.newBlock()
 		switch n := decl.(type) {
 		case *ast.Function:
@@ -101,7 +111,22 @@ func (b *builder) expression(e ast.Expression) []Operand {
 	typ := *e.GetType()
 	switch n := e.(type) {
 	case *ast.Integer:
+		if _, ok := parseInt32(n.Value); !ok {
+			b.diagnostics = append(b.diagnostics, source.Diagnostic{Span: span, Message: fmt.Sprintf("integer literal %s is out of int32 range", n.Value)})
+		}
 		return []Operand{Int(n.Value)}
+	case *ast.Unary:
+		if n.Operator == "-" {
+			if lit, ok := n.Operand.(*ast.Integer); ok {
+				text := "-" + lit.Value
+				v, ok := parseInt32(text)
+				if !ok {
+					b.diagnostics = append(b.diagnostics, source.Diagnostic{Span: span, Message: fmt.Sprintf("integer literal %s is out of int32 range", text)})
+					return []Operand{Int("0")}
+				}
+				return []Operand{Int(formatInt32(v))}
+			}
+		}
 	case *ast.Boolean:
 		return []Operand{Bool(n.Value)}
 	case *ast.Identifier:
@@ -125,9 +150,14 @@ func (b *builder) expression(e ast.Expression) []Operand {
 		right := b.value(n.Right)
 		i.Op, i.Operator, i.Args = "binary", n.Operator, []Operand{left, right}
 	case *ast.Call:
-		i.Op, i.Callee = "call", n.Name
-		for _, a := range n.Arguments {
-			i.Args = append(i.Args, b.value(a))
+		if n.Name == "length" && !b.declared["length"] && len(n.Arguments) == 1 {
+			i.Op = "length"
+			i.Args = []Operand{b.value(n.Arguments[0])}
+		} else {
+			i.Op, i.Callee = "call", n.Name
+			for _, a := range n.Arguments {
+				i.Args = append(i.Args, b.value(a))
+			}
 		}
 	case *ast.Index:
 		array := b.value(n.Array)

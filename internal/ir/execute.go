@@ -2,7 +2,6 @@ package ir
 
 import (
 	"fmt"
-	"math/big"
 )
 
 // Value is an interpreter value. Integers are immutable decimal strings;
@@ -33,8 +32,8 @@ func scalar(v Value) Operand {
 func constant(a Operand) (Value, error) {
 	switch a.Kind {
 	case "int":
-		if _, ok := new(big.Int).SetString(a.Value, 10); ok {
-			return Value{Kind: "int", Integer: a.Value}, nil
+		if v, ok := parseInt32(a.Value); ok {
+			return Value{Kind: "int", Integer: formatInt32(v)}, nil
 		}
 	case "bool":
 		if a.Value == "true" || a.Value == "false" {
@@ -172,29 +171,58 @@ func (m *machine) instruction(i Instruction, vs []Value, depth int) ([]Value, er
 		for _, v := range vs {
 			args = append(args, scalar(v))
 		}
-		if value, ok := fold(i.Operator, args); ok {
-			v, err := constant(value)
-			return []Value{v}, err
+		var (
+			value Operand
+			trap  string
+			ok    bool
+		)
+		if i.Op == "unary" && len(args) == 1 {
+			value, trap, ok = evalUnary(i.Operator, args[0])
+		} else if i.Op == "binary" && len(args) == 2 {
+			value, trap, ok = evalBinary(i.Operator, args[0], args[1])
 		}
-		if i.Operator == "/" {
-			return nil, fmt.Errorf("division by zero")
+		if trap != "" {
+			return nil, fmt.Errorf("%s", trap)
 		}
-		return nil, fmt.Errorf("invalid operands for %q", i.Operator)
+		if !ok {
+			return nil, fmt.Errorf("invalid operands for %q", i.Operator)
+		}
+		v, err := constant(value)
+		return []Value{v}, err
 	case "call":
 		return m.call(i.Callee, vs, depth+1)
+	case "length":
+		if len(vs) != 1 || vs[0].Kind != "array" {
+			return nil, fmt.Errorf("invalid operands for %q", "length")
+		}
+		return one(Integer(int64(len(vs[0].Array))))
 	case "index", "update":
-		if vs[0].Kind != "array" || vs[1].Kind != "int" {
+		if len(vs) != 2 && len(vs) != 3 || vs[0].Kind != "array" || vs[1].Kind != "int" {
 			return nil, fmt.Errorf("invalid array operands")
 		}
-		index, ok := new(big.Int).SetString(vs[1].Integer, 10)
-		if !ok || !index.IsInt64() || index.Sign() < 0 || index.Int64() >= int64(len(vs[0].Array)) {
+		index, ok := parseInt32(vs[1].Integer)
+		n := int64(len(vs[0].Array))
+		if !ok || int64(index) < 0 {
 			return nil, fmt.Errorf("array index out of bounds")
 		}
 		if i.Op == "index" {
-			return one(Value{Kind: "int", Integer: vs[0].Array[index.Int64()]})
+			if int64(index) >= n {
+				return nil, fmt.Errorf("array index out of bounds")
+			}
+			return one(Value{Kind: "int", Integer: vs[0].Array[index]})
+		}
+		if len(vs) != 3 {
+			return nil, fmt.Errorf("invalid array operands")
+		}
+		if int64(index) > n {
+			return nil, fmt.Errorf("array index out of bounds")
 		}
 		a := append([]string{}, vs[0].Array...)
-		a[index.Int64()] = vs[2].Integer
+		if int64(index) == n {
+			a = append(a, vs[2].Integer)
+		} else {
+			a[index] = vs[2].Integer
+		}
 		return one(Value{Kind: "array", Array: a})
 	case "assert", "assume":
 		if !vs[0].Boolean {

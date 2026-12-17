@@ -1,0 +1,9 @@
+total(a: int[]) returns r: int uses i {
+    i = 0;
+    r = 0;
+    while (i < length(a)) { r = r + a[i]; i = i + 1; }
+}
+push(a: int[], x: int) returns out: int[] {
+    out = a;
+    out[length(a)] = x;
+}

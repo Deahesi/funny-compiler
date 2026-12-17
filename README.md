@@ -51,6 +51,8 @@ go run ./cmd/compiler ir examples/hw4/arithmetic.funny -o /tmp/ir.json
 go run ./cmd/compiler ir examples/hw4/arithmetic.funny --opt=false
 ```
 
+IR использует `int32`-семантику: переполнение и деление на ноль — наблюдаемые ошибки выполнения, литералы вне диапазона `int32` отклоняются диагностикой. Поддерживается встроенная операция `length` для `int[]` и расширение массива при записи `a[length(a)] = x`.
+
 ### HW5: проверка моделей (Spin)
 
 Требуется Spin (`brew install spin`). Полный прогон — обе модели (`examples/hw5/protocol.pml`,

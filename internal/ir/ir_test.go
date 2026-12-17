@@ -133,8 +133,11 @@ func TestExecutionAndOptimization(t *testing.T) {
 		{"functional array", "f(a: int[]) returns r: int,out: int[] uses b { b = a; b[0] = 9; r = a[0]; out = b; }", "f", []ir.Value{ir.Array(1, 2)}, []ir.Value{ir.Integer(1), ir.Array(9, 2)}},
 		{"reassignment kills constants", "f() returns r: int uses x { x = 1; x = x + 2; r = x; }", "f", nil, []ir.Value{ir.Integer(3)}},
 		{"formula", "positive(x: int) => x > 0 f(x: int) returns r: bool { r = positive(x); assert r; assume r; }", "f", []ir.Value{ir.Integer(4)}, []ir.Value{ir.Boolean(true)}},
-		{"big integers", "f() returns r: int { r = 999999999999999999999999999999 + 1; }", "f", nil, []ir.Value{{Kind: "int", Integer: "1000000000000000000000000000000"}}},
 		{"negative division", "f() returns r: int { r = -7 / 3; }", "f", nil, []ir.Value{ir.Integer(-2)}},
+		{"max int32", "f() returns r: int { r = 2147483647; }", "f", nil, []ir.Value{ir.Integer(2147483647)}},
+		{"min int32", "f() returns r: int { r = -2147483648; }", "f", nil, []ir.Value{ir.Integer(-2147483648)}},
+		{"array length", "total(a: int[]) returns r: int uses i { i = 0; r = 0; while (i < length(a)) { r = r + a[i]; i = i + 1; } }", "total", []ir.Value{ir.Array(1, 2, 3)}, []ir.Value{ir.Integer(6)}},
+		{"array extension", "push(a: int[], x: int) returns out: int[] { out = a; out[length(a)] = x; }", "push", []ir.Value{ir.Array(1), ir.Integer(9)}, []ir.Value{ir.Array(1, 9)}},
 	} {
 		t.Run(tc.name, func(t *testing.T) { equivalence(t, generate(t, tc.source), tc.fn, tc.args, tc.want) })
 	}
@@ -172,6 +175,12 @@ func TestObservableFailuresArePreserved(t *testing.T) {
 		{"f(x: int) returns r: int uses dead { dead = 1 / x; r = 1; }", "division by zero", []ir.Value{ir.Integer(0)}},
 		{"f(a: int[]) returns r: int uses dead { dead = a[2]; r = 1; }", "array index out of bounds", []ir.Value{ir.Array(1)}},
 		{"f(a: int[]) returns r: int { a[2] = 1; r = 1; }", "array index out of bounds", []ir.Value{ir.Array(1)}},
+		{"f(a: int[]) returns out: int[] { out = a; out[2] = 9; }", "array index out of bounds", []ir.Value{ir.Array(1)}},
+		{"f(a: int[]) returns r: int { r = a[length(a)]; }", "array index out of bounds", []ir.Value{ir.Array(1)}},
+		{"f() returns r: int { r = 2147483647 + 1; }", "integer overflow", nil},
+		{"f(x: int) returns r: int { r = x + 1; }", "integer overflow", []ir.Value{ir.Integer(2147483647)}},
+		{"f() returns r: int { r = -(-2147483648); }", "integer overflow", nil},
+		{"f() returns r: int { r = -2147483648 / -1; }", "integer overflow", nil},
 		{"bad() returns r: int { r = 1 / 0; } f() returns r: int uses dead { dead = bad(); r = 1; }", "division by zero", nil},
 		{"f() returns r: int { assert false; r = 1; }", "assert failed", nil},
 		{"f() returns r: int { assume false; r = 1; }", "assume failed", nil},
@@ -183,6 +192,134 @@ func TestObservableFailuresArePreserved(t *testing.T) {
 				t.Fatalf("got %v, want %s", err, tc.message)
 			}
 		}
+	}
+}
+
+func hasInstruction(p *ir.Program, op, operator string) bool {
+	for _, f := range p.Functions {
+		for _, b := range f.Blocks {
+			for _, i := range b.Instructions {
+				if i.Op == op && (operator == "" || i.Operator == operator) {
+					return true
+				}
+			}
+		}
+	}
+	return false
+}
+
+func TestIntegerLiteralRangeDiagnostics(t *testing.T) {
+	for _, literal := range []string{"999999999999999999999999999999", "2147483648", "-2147483649"} {
+		t.Run(literal, func(t *testing.T) {
+			text := "f() returns r: int { r = " + literal + "; }"
+			tokens, err := scanSourceForTest(t, text)
+			if err != nil {
+				t.Fatal(err)
+			}
+			p, ds := parser.ParseForCheck(tokens)
+			if len(ds) != 0 {
+				t.Fatal(ds)
+			}
+			out, ds := ir.Generate(p)
+			if out != nil || len(ds) != 1 || ds[0].Span.Start.Line == 0 || ds[0].Span.Start.Column == 0 {
+				t.Fatalf("got %v, %+v", out, ds)
+			}
+			if !strings.Contains(ds[0].Message, "out of int32 range") || !strings.Contains(ds[0].Message, literal) {
+				t.Fatalf("unexpected diagnostic %q", ds[0].Message)
+			}
+		})
+	}
+}
+
+func TestOverflowStaysObservable(t *testing.T) {
+	for _, tc := range []struct{ name, source, op, operator string }{
+		{"add", "f() returns r: int { r = 2147483647 + 1; }", "binary", "+"},
+		{"negate", "f() returns r: int { r = -(-2147483648); }", "unary", "-"},
+		{"divide", "f() returns r: int { r = -2147483648 / -1; }", "binary", "/"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			p := generate(t, tc.source)
+			after := ir.Optimize(p, ir.DefaultOptions())
+			validate(t, after)
+			if !hasInstruction(after, tc.op, tc.operator) {
+				t.Fatal("overflowing operation was folded away")
+			}
+			for _, q := range []*ir.Program{p, after} {
+				if _, err := ir.Execute(q, "f", nil, 1000); err == nil || !strings.Contains(err.Error(), "integer overflow") {
+					t.Fatalf("got %v, want integer overflow", err)
+				}
+			}
+		})
+	}
+}
+
+func TestDCEObservableRule(t *testing.T) {
+	t.Run("dead length removed", func(t *testing.T) {
+		p := generate(t, "f(a: int[]) returns r: int uses dead { dead = length(a); r = 1; }")
+		if !hasInstruction(p, "length", "") {
+			t.Fatal("missing length instruction")
+		}
+		after := ir.Optimize(p, ir.DefaultOptions())
+		validate(t, after)
+		if hasInstruction(after, "length", "") {
+			t.Fatal("dead length was not removed")
+		}
+	})
+	t.Run("dead ref arithmetic preserved", func(t *testing.T) {
+		p := generate(t, "f(x: int, y: int) returns r: int uses dead { dead = x + y; r = 1; }")
+		after := ir.Optimize(p, ir.DefaultOptions())
+		validate(t, after)
+		if !hasInstruction(after, "binary", "+") {
+			t.Fatal("potentially overflowing arithmetic was removed")
+		}
+	})
+	t.Run("dead constant arithmetic removed", func(t *testing.T) {
+		p := generate(t, "f() returns r: int uses dead { dead = 14 + 100; r = 1; }")
+		if !hasInstruction(p, "binary", "+") {
+			t.Fatal("missing arithmetic instruction")
+		}
+		after := ir.Optimize(p, ir.DefaultOptions())
+		validate(t, after)
+		if hasInstruction(after, "binary", "+") {
+			t.Fatal("dead constant arithmetic was not removed")
+		}
+	})
+	t.Run("dead comparison removed", func(t *testing.T) {
+		p := generate(t, "f(x: int, y: int) returns r: int uses dead { dead = x > y; r = 1; }")
+		if !hasInstruction(p, "binary", ">") {
+			t.Fatal("missing comparison instruction")
+		}
+		after := ir.Optimize(p, ir.DefaultOptions())
+		validate(t, after)
+		if hasInstruction(after, "binary", ">") {
+			t.Fatal("dead comparison was not removed")
+		}
+	})
+}
+
+func TestArrayExtensionValueSemantics(t *testing.T) {
+	p := generate(t, "push(a: int[], x: int) returns out: int[] { out = a; out[length(a)] = x; }")
+	input := ir.Array(1)
+	for mask := 0; mask < 8; mask++ {
+		options := ir.Options{Constants: mask&1 != 0, Algebra: mask&2 != 0, DCE: mask&4 != 0}
+		after := ir.Optimize(p, options)
+		got, err := ir.Execute(after, "push", []ir.Value{input, ir.Integer(9)}, 10000)
+		if err != nil || !reflect.DeepEqual(got, []ir.Value{ir.Array(1, 9)}) {
+			t.Fatalf("options %+v: got %+v, %v", options, got, err)
+		}
+		if !reflect.DeepEqual(input, ir.Array(1)) {
+			t.Fatalf("input array mutated: %+v", input)
+		}
+	}
+}
+
+func TestLengthLiveness(t *testing.T) {
+	f := &ir.Function{Name: "f", Types: map[string]ast.Type{"v:a": ast.IntArrayType, "t0": ast.IntType}, Blocks: []*ir.Block{
+		{Label: "entry", Instructions: []ir.Instruction{{Op: "length", Dests: []string{"t0"}, Args: []ir.Operand{ir.Ref("v:a")}}}, Terminator: ir.Terminator{Op: "return", Args: []ir.Operand{ir.Ref("t0")}}},
+	}}
+	live := ir.Live(f)
+	if !reflect.DeepEqual(live.In["entry"], []string{"v:a"}) {
+		t.Fatalf("unexpected liveness %+v", live)
 	}
 }
 

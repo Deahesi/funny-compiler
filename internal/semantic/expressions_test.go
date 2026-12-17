@@ -98,6 +98,27 @@ func TestArrays(t *testing.T) {
 	}
 }
 
+func TestLengthBuiltin(t *testing.T) {
+	for _, tc := range []struct {
+		name, declarations, body string
+		want                     []string
+	}{
+		{"array", "", "r = length(a);", nil},
+		{"scalar argument", "", "r = length(i); r = 0;", []string{"length expects 1 array argument"}},
+		{"wrong arity", "", "r = length(a, i); r = 0;", []string{`call to "length" expects 1 argument(s), got 2`}},
+		{"user function", "length(x: int) returns r: int { r = x; }", "r = length(i);", nil},
+		{"user function has priority", "length(x: int) returns r: int { r = x; }", "r = length(a); r = 0;", []string{"argument to length: expected int, got int[]"}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			program := check(t, tc.declarations+"f(a: int[], i: int, b: bool) returns r: int { "+tc.body+" }", tc.want...)
+			if tc.name == "array" {
+				value := as[*ast.Assignment](t, statements(t, function(t, program))[0]).Value
+				requireType(t, value.GetType(), ast.IntType)
+			}
+		})
+	}
+}
+
 const callDeclarations = `
 id(x: int) returns r: int { r = x; }
 pred(b: bool) => b
