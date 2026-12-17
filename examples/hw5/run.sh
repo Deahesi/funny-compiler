@@ -16,6 +16,14 @@ BUILD="$DIR/.build"
 CLAIMS="p1 p2 p3 p4 p5"
 mkdir -p "$LOGS" "$BUILD"
 
+# Фиксация версий инструментов в артефактах прогона.
+{
+    echo "== spin -V =="
+    spin -V
+    echo "== cc --version =="
+    cc --version
+} > "$LOGS/versions.txt" 2>&1
+
 # prep <имя> <файл модели> <доп. флаги cc>: spin -a + компиляция pan
 prep() {
     name=$1

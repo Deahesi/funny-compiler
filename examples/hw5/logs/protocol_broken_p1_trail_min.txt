@@ -1,15 +1,15 @@
 ltl p1: [] ((! (acked)) || (pending))
-ltl p2: [] ((! ((cstate==0))) || (! (pending)))
+ltl p2: [] ((outstanding<=1))
 ltl p3: [] (! (err))
-ltl p4: [] ((! (pending)) || (<> ((acked) || (timed_out))))
+ltl p4: [] ((! (pending)) || (<> (! (pending))))
 ltl p5: [] ((! (pending)) || (<> (acked)))
 starting claim 2
-  1:	proc  1 (Server:1) protocol_broken.pml:77 (state 5)	[(((cstate==0)&&empty(req_ch)))]
+  1:	proc  1 (Server:1) protocol_broken.pml:84 (state 5)	[(((cstate==0)&&empty(req_ch)))]
 		queue 1 (req_ch): 
-  2:	proc  1 (Server:1) protocol_broken.pml:77 (state 6)	[ack_ch!MSG]
+  2:	proc  1 (Server:1) protocol_broken.pml:84 (state 6)	[ack_ch!MSG]
 		queue 1 (req_ch): 
 		queue 2 (ack_ch): [MSG]
-  2:	proc  1 (Server:1) protocol_broken.pml:77 (state 7)	[acked = 1]
+  2:	proc  1 (Server:1) protocol_broken.pml:84 (state 7)	[acked = 1]
 		queue 1 (req_ch): 
 		queue 2 (ack_ch): [MSG]
 		acked = 1
@@ -22,7 +22,8 @@ spin: trail ends after 2 steps
 		timed_out = 0
 		err = 0
 		cstate = 0
-  2:	proc  1 (Server:1) protocol_broken.pml:72 (state 11)
-  2:	proc  0 (Client:1) protocol_broken.pml:41 (state 33)
+		outstanding = 0
+  2:	proc  1 (Server:1) protocol_broken.pml:79 (state 11)
+  2:	proc  0 (Client:1) protocol_broken.pml:46 (state 36)
   2:	proc  - (p1:1) _spin_nvr.tmp:2 (state 6)
 2 processes created

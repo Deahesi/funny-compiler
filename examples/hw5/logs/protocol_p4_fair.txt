@@ -9,10 +9,10 @@ Full statespace search for:
 	acceptance   cycles 	+ (fairness enabled)
 	invalid end states	- (disabled by never claim)
 
-State-vector 52 byte, depth reached 10, errors: 0
-        7 states, stored (8 visited)
-        2 states, matched
-       10 transitions (= visited+matched)
+State-vector 52 byte, depth reached 11, errors: 0
+        9 states, stored (17 visited)
+        4 states, matched
+       21 transitions (= visited+matched)
         1 atomic steps
 hash conflicts:         0 (resolved)
 
@@ -25,15 +25,16 @@ Stats on memory usage (in Megabytes):
 
 
 unreached in proctype Client
-	protocol.pml:64, state 17, "req_ch!MSG"
-	protocol.pml:64, state 18, "retries = (retries+1)"
-	protocol.pml:66, state 22, "cstate = 0"
-	protocol.pml:63, state 25, "((retries<3))"
-	protocol.pml:63, state 25, "else"
-	protocol.pml:71, state 33, "-end-"
-	(5 of 33 states)
+	protocol.pml:79, state 19, "req_ch!MSG"
+	protocol.pml:79, state 20, "retries = (retries+1)"
+	protocol.pml:82, state 24, "outstanding = (outstanding-1)"
+	protocol.pml:82, state 25, "cstate = 0"
+	protocol.pml:78, state 28, "((retries<3))"
+	protocol.pml:78, state 28, "else"
+	protocol.pml:87, state 36, "-end-"
+	(6 of 36 states)
 unreached in proctype Server
-	protocol.pml:78, state 8, "-end-"
+	protocol.pml:94, state 8, "-end-"
 	(1 of 8 states)
 unreached in claim p4
 	_spin_nvr.tmp:37, state 13, "-end-"

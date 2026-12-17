@@ -21,7 +21,7 @@ hash conflicts:         0 (resolved)
 
 Stats on memory usage (in Megabytes):
     0.007	equivalent memory usage for states (stored*(State-vector + overhead))
-    0.281	actual memory usage for states
+    0.280	actual memory usage for states
   128.000	memory used for hash table (-w24)
     0.534	memory used for DFS stack (-m10000)
   128.730	total actual memory usage

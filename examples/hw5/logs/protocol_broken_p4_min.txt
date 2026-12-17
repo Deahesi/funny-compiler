@@ -1,0 +1,66 @@
+warning: -i or -I work for safety properties only
+pan: ltl formula p4
+pan:1: acceptance cycle (at depth 91)
+pan: wrote protocol_broken.pml.trail
+pan: reducing search depth to 96
+pan: wrote protocol_broken.pml.trail
+pan: reducing search depth to 96
+pan: wrote protocol_broken.pml.trail
+pan: reducing search depth to 92
+pan: wrote protocol_broken.pml.trail
+pan: reducing search depth to 85
+pan: wrote protocol_broken.pml.trail
+pan: reducing search depth to 85
+pan: wrote protocol_broken.pml.trail
+pan: reducing search depth to 81
+pan: wrote protocol_broken.pml.trail
+pan: reducing search depth to 74
+pan: wrote protocol_broken.pml.trail
+pan: reducing search depth to 74
+pan: wrote protocol_broken.pml.trail
+pan: reducing search depth to 70
+pan: wrote protocol_broken.pml.trail
+pan: reducing search depth to 63
+pan: wrote protocol_broken.pml.trail
+pan: reducing search depth to 63
+pan: wrote protocol_broken.pml.trail
+pan: reducing search depth to 59
+
+(Spin Version 6.5.2 -- 6 December 2019)
+	+ Partial Order Reduction
+
+Full statespace search for:
+	never claim         	+ (p4)
+	assertion violations	+ (if within scope of claim)
+	acceptance   cycles 	+ (fairness disabled)
+	invalid end states	- (disabled by never claim)
+
+State-vector 52 byte, depth reached 97, errors: 12
+      132 states, stored (193 visited)
+      158 states, matched
+      351 transitions (= visited+matched)
+       27 atomic steps
+hash conflicts:         0 (resolved)
+
+Stats on memory usage (in Megabytes):
+    0.010	equivalent memory usage for states (stored*(State-vector + overhead))
+    0.811	actual memory usage for states
+  128.000	memory used for hash table (-w24)
+    0.003	memory used for DFS stack (-m59)
+  128.730	total actual memory usage
+
+
+unreached in proctype Client
+	protocol_broken.pml:76, state 39, "-end-"
+	(1 of 39 states)
+unreached in proctype Server
+	protocol_broken.pml:88, state 14, "-end-"
+	(1 of 14 states)
+unreached in claim p4
+	_spin_nvr.tmp:37, state 13, "-end-"
+	(1 of 13 states)
+
+pan: elapsed time 0.01 seconds
+real 0.01
+user 0.00
+sys 0.01

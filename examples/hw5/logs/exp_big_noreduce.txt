@@ -1,6 +1,9 @@
 pan: ltl formula p4
+pan:1: acceptance cycle (at depth 2863)
+pan: wrote big_nored.pml.trail
 
 (Spin Version 6.5.2 -- 6 December 2019)
+Warning: Search not completed
 
 Full statespace search for:
 	never claim         	+ (p4)
@@ -8,33 +11,23 @@ Full statespace search for:
 	acceptance   cycles 	+ (fairness disabled)
 	invalid end states	- (disabled by never claim)
 
-State-vector 52 byte, depth reached 5763, errors: 0
-    15542 states, stored (19707 visited)
-    11525 states, matched
-    31232 transitions (= visited+matched)
-     7737 atomic steps
-hash conflicts:         2 (resolved)
+State-vector 52 byte, depth reached 2869, errors: 1
+     2380 states, stored (3438 visited)
+      608 states, matched
+     4046 transitions (= visited+matched)
+      268 atomic steps
+hash conflicts:         0 (resolved)
 
 Stats on memory usage (in Megabytes):
-    1.186	equivalent memory usage for states (stored*(State-vector + overhead))
-    1.062	actual memory usage for states (compression: 89.57%)
-         	state-vector as stored = 44 byte + 28 byte overhead
+    0.182	equivalent memory usage for states (stored*(State-vector + overhead))
+    0.378	actual memory usage for states
   128.000	memory used for hash table (-w24)
     0.534	memory used for DFS stack (-m10000)
-  129.511	total actual memory usage
+  128.827	total actual memory usage
 
 
-unreached in proctype Client
-	big_nored.pml:69, state 36, "-end-"
-	(1 of 36 states)
-unreached in proctype Server
-	big_nored.pml:81, state 14, "-end-"
-	(1 of 14 states)
-unreached in claim p4
-	_spin_nvr.tmp:37, state 13, "-end-"
-	(1 of 13 states)
 
 pan: elapsed time 0.01 seconds
-real 0.25
-user 0.01
-sys 0.02
+real 0.28
+user 0.00
+sys 0.03

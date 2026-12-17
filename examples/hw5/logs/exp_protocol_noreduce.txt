@@ -8,10 +8,10 @@ Full statespace search for:
 	acceptance   cycles 	+ (fairness disabled)
 	invalid end states	- (disabled by never claim)
 
-State-vector 52 byte, depth reached 10, errors: 0
-        7 states, stored (9 visited)
-        2 states, matched
-       11 transitions (= visited+matched)
+State-vector 52 byte, depth reached 11, errors: 0
+        9 states, stored (13 visited)
+        6 states, matched
+       19 transitions (= visited+matched)
         1 atomic steps
 hash conflicts:         0 (resolved)
 
@@ -24,21 +24,22 @@ Stats on memory usage (in Megabytes):
 
 
 unreached in proctype Client
-	protocol_nored.pml:64, state 17, "req_ch!MSG"
-	protocol_nored.pml:64, state 18, "retries = (retries+1)"
-	protocol_nored.pml:66, state 22, "cstate = 0"
-	protocol_nored.pml:63, state 25, "((retries<3))"
-	protocol_nored.pml:63, state 25, "else"
-	protocol_nored.pml:71, state 33, "-end-"
-	(5 of 33 states)
+	protocol_nored.pml:79, state 19, "req_ch!MSG"
+	protocol_nored.pml:79, state 20, "retries = (retries+1)"
+	protocol_nored.pml:82, state 24, "outstanding = (outstanding-1)"
+	protocol_nored.pml:82, state 25, "cstate = 0"
+	protocol_nored.pml:78, state 28, "((retries<3))"
+	protocol_nored.pml:78, state 28, "else"
+	protocol_nored.pml:87, state 36, "-end-"
+	(6 of 36 states)
 unreached in proctype Server
-	protocol_nored.pml:78, state 8, "-end-"
+	protocol_nored.pml:94, state 8, "-end-"
 	(1 of 8 states)
 unreached in claim p4
 	_spin_nvr.tmp:37, state 13, "-end-"
 	(1 of 13 states)
 
-pan: elapsed time 0.01 seconds
-real 0.25
+pan: elapsed time 0 seconds
+real 0.33
 user 0.00
 sys 0.02

@@ -1,6 +1,6 @@
 pan: ltl formula p3
-Depth=      10 States=       65 Transitions=       96 Memory=   128.195	
-Depth=      20 States=      135 Transitions=      202 Memory=   128.195	
+Depth=      10 States=       60 Transitions=       91 Memory=   128.195	
+Depth=      20 States=      106 Transitions=      168 Memory=   128.195	
 pan:1: assertion violated  !( !( !(err))) (at depth 24)
 pan: wrote protocol_broken.pml.trail
 
@@ -16,15 +16,15 @@ Full statespace search for:
 	invalid end states	- (disabled by never claim)
 
 State-vector 52 byte, depth reached 24, errors: 1
-      160 states, stored
-	     115 nominal states (stored-atomic)
-       72 states, matched
-      232 transitions (= stored+matched)
-       45 atomic steps
+      119 states, stored
+	      86 nominal states (stored-atomic)
+       65 states, matched
+      184 transitions (= stored+matched)
+       33 atomic steps
 hash conflicts:         0 (resolved)
 
 Stats on memory usage (in Megabytes):
-    0.012	equivalent memory usage for states (stored*(State-vector + overhead))
+    0.009	equivalent memory usage for states (stored*(State-vector + overhead))
     0.280	actual memory usage for states
   128.000	memory used for hash table (-w24)
   128.195	total actual memory usage

@@ -6,51 +6,55 @@ pan: reducing search depth to 144
 pan: wrote protocol_broken.pml.trail
 pan: reducing search depth to 144
 pan: wrote protocol_broken.pml.trail
-pan: reducing search depth to 135
+pan: reducing search depth to 142
 pan: wrote protocol_broken.pml.trail
-pan: reducing search depth to 135
+pan: reducing search depth to 142
+pan: wrote protocol_broken.pml.trail
+pan: reducing search depth to 138
 pan: wrote protocol_broken.pml.trail
 pan: reducing search depth to 131
 pan: wrote protocol_broken.pml.trail
 pan: reducing search depth to 131
 pan: wrote protocol_broken.pml.trail
-pan: reducing search depth to 124
-pan: wrote protocol_broken.pml.trail
-pan: reducing search depth to 124
+pan: reducing search depth to 127
 pan: wrote protocol_broken.pml.trail
 pan: reducing search depth to 120
 pan: wrote protocol_broken.pml.trail
 pan: reducing search depth to 120
 pan: wrote protocol_broken.pml.trail
-pan: reducing search depth to 113
-pan: wrote protocol_broken.pml.trail
-pan: reducing search depth to 113
+pan: reducing search depth to 116
 pan: wrote protocol_broken.pml.trail
 pan: reducing search depth to 109
 pan: wrote protocol_broken.pml.trail
+pan: reducing search depth to 109
+pan: wrote protocol_broken.pml.trail
+pan: reducing search depth to 105
+pan: wrote protocol_broken.pml.trail
 pan: reducing search depth to 98
 pan: wrote protocol_broken.pml.trail
-pan: reducing search depth to 89
+pan: reducing search depth to 96
 pan: wrote protocol_broken.pml.trail
-pan: reducing search depth to 89
+pan: reducing search depth to 96
+pan: wrote protocol_broken.pml.trail
+pan: reducing search depth to 92
 pan: wrote protocol_broken.pml.trail
 pan: reducing search depth to 85
 pan: wrote protocol_broken.pml.trail
 pan: reducing search depth to 85
 pan: wrote protocol_broken.pml.trail
-pan: reducing search depth to 78
-pan: wrote protocol_broken.pml.trail
-pan: reducing search depth to 78
+pan: reducing search depth to 81
 pan: wrote protocol_broken.pml.trail
 pan: reducing search depth to 74
 pan: wrote protocol_broken.pml.trail
 pan: reducing search depth to 74
 pan: wrote protocol_broken.pml.trail
-pan: reducing search depth to 67
-pan: wrote protocol_broken.pml.trail
-pan: reducing search depth to 67
+pan: reducing search depth to 70
 pan: wrote protocol_broken.pml.trail
 pan: reducing search depth to 63
+pan: wrote protocol_broken.pml.trail
+pan: reducing search depth to 63
+pan: wrote protocol_broken.pml.trail
+pan: reducing search depth to 59
 
 (Spin Version 6.5.2 -- 6 December 2019)
 	+ Partial Order Reduction
@@ -61,33 +65,32 @@ Full statespace search for:
 	acceptance   cycles 	+ (fairness disabled)
 	invalid end states	- (disabled by never claim)
 
-State-vector 52 byte, depth reached 143, errors: 25
-      203 states, stored (328 visited)
-      200 states, matched
-      528 transitions (= visited+matched)
-       61 atomic steps
+State-vector 52 byte, depth reached 142, errors: 27
+      154 states, stored (231 visited)
+      149 states, matched
+      380 transitions (= visited+matched)
+       49 atomic steps
 hash conflicts:         0 (resolved)
 
 Stats on memory usage (in Megabytes):
-    0.015	equivalent memory usage for states (stored*(State-vector + overhead))
+    0.012	equivalent memory usage for states (stored*(State-vector + overhead))
     0.811	actual memory usage for states
   128.000	memory used for hash table (-w24)
-    0.004	memory used for DFS stack (-m63)
+    0.003	memory used for DFS stack (-m59)
   128.730	total actual memory usage
 
 
 unreached in proctype Client
-	protocol_broken.pml:69, state 36, "-end-"
-	(1 of 36 states)
+	protocol_broken.pml:76, state 39, "-end-"
+	(1 of 39 states)
 unreached in proctype Server
-	protocol_broken.pml:81, state 14, "-end-"
+	protocol_broken.pml:88, state 14, "-end-"
 	(1 of 14 states)
 unreached in claim p5
 	_spin_nvr.tmp:48, state 13, "-end-"
 	(1 of 13 states)
 
-pan: elapsed time 0.02 seconds
-pan: rate     16400 states/second
-real 0.03
+pan: elapsed time 0 seconds
+real 0.02
 user 0.00
-sys 0.02
+sys 0.01

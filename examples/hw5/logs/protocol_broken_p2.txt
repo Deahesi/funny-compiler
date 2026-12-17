@@ -9,32 +9,32 @@ Full statespace search for:
 	acceptance   cycles 	+ (fairness disabled)
 	invalid end states	- (disabled by never claim)
 
-State-vector 52 byte, depth reached 203, errors: 0
-      277 states, stored
-      131 states, matched
-      408 transitions (= stored+matched)
-      117 atomic steps
+State-vector 52 byte, depth reached 199, errors: 0
+      204 states, stored
+      123 states, matched
+      327 transitions (= stored+matched)
+       78 atomic steps
 hash conflicts:         0 (resolved)
 
 Stats on memory usage (in Megabytes):
-    0.021	equivalent memory usage for states (stored*(State-vector + overhead))
-    0.281	actual memory usage for states
+    0.016	equivalent memory usage for states (stored*(State-vector + overhead))
+    0.280	actual memory usage for states
   128.000	memory used for hash table (-w24)
     0.534	memory used for DFS stack (-m10000)
   128.730	total actual memory usage
 
 
 unreached in proctype Client
-	protocol_broken.pml:69, state 36, "-end-"
-	(1 of 36 states)
+	protocol_broken.pml:76, state 39, "-end-"
+	(1 of 39 states)
 unreached in proctype Server
-	protocol_broken.pml:81, state 14, "-end-"
+	protocol_broken.pml:88, state 14, "-end-"
 	(1 of 14 states)
 unreached in claim p2
 	_spin_nvr.tmp:17, state 10, "-end-"
 	(1 of 10 states)
 
 pan: elapsed time 0 seconds
-real 0.01
+real 0.02
 user 0.00
 sys 0.01

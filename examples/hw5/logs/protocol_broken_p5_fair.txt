@@ -1,5 +1,5 @@
 pan: ltl formula p5
-pan:1: acceptance cycle (at depth 97)
+pan:1: acceptance cycle (at depth 100)
 pan: wrote protocol_broken.pml.trail
 
 (Spin Version 6.5.2 -- 6 December 2019)
@@ -12,23 +12,23 @@ Full statespace search for:
 	acceptance   cycles 	+ (fairness enabled)
 	invalid end states	- (disabled by never claim)
 
-State-vector 52 byte, depth reached 146, errors: 1
-      114 states, stored (138 visited)
-       25 states, matched
+State-vector 52 byte, depth reached 150, errors: 1
+      111 states, stored (139 visited)
+       24 states, matched
       163 transitions (= visited+matched)
-       29 atomic steps
+       31 atomic steps
 hash conflicts:         0 (resolved)
 
 Stats on memory usage (in Megabytes):
-    0.009	equivalent memory usage for states (stored*(State-vector + overhead))
-    0.281	actual memory usage for states
+    0.008	equivalent memory usage for states (stored*(State-vector + overhead))
+    0.280	actual memory usage for states
   128.000	memory used for hash table (-w24)
     0.534	memory used for DFS stack (-m10000)
   128.730	total actual memory usage
 
 
 
-pan: elapsed time 0.01 seconds
-real 0.02
+pan: elapsed time 0 seconds
+real 0.01
 user 0.00
-sys 0.01
+sys 0.00

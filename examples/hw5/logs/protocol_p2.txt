@@ -25,21 +25,22 @@ Stats on memory usage (in Megabytes):
 
 
 unreached in proctype Client
-	protocol.pml:64, state 17, "req_ch!MSG"
-	protocol.pml:64, state 18, "retries = (retries+1)"
-	protocol.pml:66, state 22, "cstate = 0"
-	protocol.pml:63, state 25, "((retries<3))"
-	protocol.pml:63, state 25, "else"
-	protocol.pml:71, state 33, "-end-"
-	(5 of 33 states)
+	protocol.pml:79, state 19, "req_ch!MSG"
+	protocol.pml:79, state 20, "retries = (retries+1)"
+	protocol.pml:82, state 24, "outstanding = (outstanding-1)"
+	protocol.pml:82, state 25, "cstate = 0"
+	protocol.pml:78, state 28, "((retries<3))"
+	protocol.pml:78, state 28, "else"
+	protocol.pml:87, state 36, "-end-"
+	(6 of 36 states)
 unreached in proctype Server
-	protocol.pml:78, state 8, "-end-"
+	protocol.pml:94, state 8, "-end-"
 	(1 of 8 states)
 unreached in claim p2
 	_spin_nvr.tmp:17, state 10, "-end-"
 	(1 of 10 states)
 
 pan: elapsed time 0 seconds
-real 0.01
+real 0.02
 user 0.00
 sys 0.01

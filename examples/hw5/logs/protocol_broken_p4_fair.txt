@@ -1,6 +1,9 @@
 pan: ltl formula p4
+pan:1: acceptance cycle (at depth 99)
+pan: wrote protocol_broken.pml.trail
 
 (Spin Version 6.5.2 -- 6 December 2019)
+Warning: Search not completed
 	+ Partial Order Reduction
 
 Full statespace search for:
@@ -9,32 +12,23 @@ Full statespace search for:
 	acceptance   cycles 	+ (fairness enabled)
 	invalid end states	- (disabled by never claim)
 
-State-vector 52 byte, depth reached 203, errors: 0
-      400 states, stored (574 visited)
-      309 states, matched
-      883 transitions (= visited+matched)
-      189 atomic steps
+State-vector 52 byte, depth reached 102, errors: 1
+      110 states, stored (171 visited)
+       70 states, matched
+      241 transitions (= visited+matched)
+       16 atomic steps
 hash conflicts:         0 (resolved)
 
 Stats on memory usage (in Megabytes):
-    0.031	equivalent memory usage for states (stored*(State-vector + overhead))
-    0.281	actual memory usage for states
+    0.008	equivalent memory usage for states (stored*(State-vector + overhead))
+    0.280	actual memory usage for states
   128.000	memory used for hash table (-w24)
     0.534	memory used for DFS stack (-m10000)
   128.730	total actual memory usage
 
 
-unreached in proctype Client
-	protocol_broken.pml:69, state 36, "-end-"
-	(1 of 36 states)
-unreached in proctype Server
-	protocol_broken.pml:81, state 14, "-end-"
-	(1 of 14 states)
-unreached in claim p4
-	_spin_nvr.tmp:37, state 13, "-end-"
-	(1 of 13 states)
 
-pan: elapsed time 0 seconds
+pan: elapsed time 0.01 seconds
 real 0.01
 user 0.00
-sys 0.00
+sys 0.01
