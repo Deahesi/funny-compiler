@@ -1,0 +1,15 @@
+fill() returns out: int[] {
+    out[0] = 4;
+    out[3] = 9;
+}
+
+append(a: int[], x: int) returns out: int[] {
+    out = a;
+    out[length(out)] = x;
+}
+
+main() returns filled: int[], grew: int[], len: int {
+    filled = fill();
+    grew = append(filled, 13);
+    len = length(grew);
+}

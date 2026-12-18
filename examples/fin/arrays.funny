@@ -1,0 +1,26 @@
+make() returns out: int[] {
+    out[0] = 1;
+    out[1] = 2;
+    out[2] = 3;
+}
+
+copy(a: int[]) returns out: int[] {
+    out = a;
+}
+
+total(a: int[]) returns r: int uses i {
+    i = 0;
+    r = 0;
+    while (i < length(a)) invariant r >= 0 {
+        r = r + a[i];
+        i = i + 1;
+    }
+}
+
+main() returns original: int[], updated: int[], sumA: int, sumB: int {
+    original = make();
+    updated = copy(original);
+    updated[1] = 20;
+    sumA = total(original);
+    sumB = total(updated);
+}

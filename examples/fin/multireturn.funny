@@ -1,0 +1,20 @@
+pair(x: int) returns first: int, positive: bool {
+    first = x + 1;
+    positive = x > 0;
+}
+
+makePair() returns arr: int[] {
+    arr[0] = 1;
+    arr[1] = 2;
+}
+
+withArray(a: int[], x: int) returns out: int[], flag: bool {
+    out = a;
+    out[0] = x;
+    flag = x > 0;
+}
+
+main() returns first: int, positive: bool, out: int[], flag: bool {
+    first, positive = pair(2);
+    out, flag = withArray(makePair(), 9);
+}

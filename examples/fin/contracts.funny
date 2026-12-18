@@ -1,0 +1,13 @@
+abs(x: int)
+requires x > -1000000
+returns r: int
+ensures r >= 0
+{
+    if (x < 0) r = -x; else r = x;
+    assert r >= 0;
+    assume r >= 0;
+}
+
+main() returns r: int {
+    r = abs(-7) + abs(3);
+}

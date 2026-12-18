@@ -174,7 +174,7 @@ func TestObservableFailuresArePreserved(t *testing.T) {
 		{"f() returns r: int uses dead { dead = 1 / 0; r = 1; }", "division by zero", nil},
 		{"f(x: int) returns r: int uses dead { dead = 1 / x; r = 1; }", "division by zero", []ir.Value{ir.Integer(0)}},
 		{"f(a: int[]) returns r: int uses dead { dead = a[2]; r = 1; }", "array index out of bounds", []ir.Value{ir.Array(1)}},
-		{"f(a: int[]) returns r: int { a[2] = 1; r = 1; }", "array index out of bounds", []ir.Value{ir.Array(1)}},
+		{"f(a: int[]) returns r: int uses dead: int[] { dead = a; dead[2] = 1; r = 1; }", "array index out of bounds", []ir.Value{ir.Array(1)}},
 		{"f(a: int[]) returns out: int[] { out = a; out[2] = 9; }", "array index out of bounds", []ir.Value{ir.Array(1)}},
 		{"f(a: int[]) returns r: int { r = a[length(a)]; }", "array index out of bounds", []ir.Value{ir.Array(1)}},
 		{"f() returns r: int { r = 2147483647 + 1; }", "integer overflow", nil},

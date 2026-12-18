@@ -1,0 +1,9 @@
+pair(x: int) returns first: int, second: bool {
+    first = x;
+    second = x > 0;
+}
+
+main() returns r: int {
+    r = pair(1);
+    r = 0;
+}

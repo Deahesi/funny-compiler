@@ -14,6 +14,7 @@ type symbol struct {
 	span     source.Span
 	variable *ast.Variable
 	callable bool
+	param    bool
 }
 
 type scope struct {
@@ -66,6 +67,7 @@ func Check(program *ast.Program) []source.Diagnostic {
 			s := newScope(globals)
 			state := flow{}
 			c.variables(s, n.Parameters, state, true)
+			c.markParameters(s, n.Parameters)
 			c.expectExpression(n.Body, ast.BoolType, s, state, "formula body")
 		}
 	}
@@ -117,7 +119,17 @@ func (c *checker) variables(s *scope, variables []ast.Variable, state flow, init
 		v := &variables[i]
 		symbol := &symbol{name: v.Name, typ: *v.ResolvedType, span: v.Span, variable: v}
 		if c.declare(s, symbol) {
-			state[symbol] = initialized
+			// The compiler initializes every local and result int[] with an
+			// empty array at function entry, so array variables are readable.
+			state[symbol] = initialized || symbol.typ.Kind == "array"
+		}
+	}
+}
+
+func (c *checker) markParameters(s *scope, parameters []ast.Variable) {
+	for i := range parameters {
+		if symbol := s.names[parameters[i].Name]; symbol != nil {
+			symbol.param = true
 		}
 	}
 }
@@ -126,6 +138,7 @@ func (c *checker) function(n *ast.Function, globals *scope) {
 	parameters := newScope(globals)
 	state := flow{}
 	c.variables(parameters, n.Parameters, state, true)
+	c.markParameters(parameters, n.Parameters)
 	// Preconditions cannot see result variables or locals.
 	c.expectExpression(n.Requires, ast.BoolType, parameters, state, "requires")
 	c.variables(parameters, n.Returns, state, false)
@@ -225,6 +238,10 @@ func (c *checker) assignment(n *ast.Assignment, s *scope, state flow) {
 		}
 		if symbol.callable {
 			c.report(target.Span, "cannot assign to function %q", target.Name)
+			continue
+		}
+		if symbol.param {
+			c.report(target.Span, "cannot assign to parameter %q", target.Name)
 			continue
 		}
 		if valid {

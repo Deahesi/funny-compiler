@@ -1,0 +1,8 @@
+id(x: int) returns r: int {
+    r = x;
+}
+
+main() returns r: int {
+    r = id(true);
+    r = 0;
+}

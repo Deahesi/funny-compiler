@@ -212,7 +212,7 @@ func TestInvalidTreesAreFullyAnnotated(t *testing.T) {
 }`
 	program := check(t, input,
 		unknown("missing"), unknown("left"), unknown("right"), `call to "id" expects 1 argument(s), got 2`,
-		unknown("unknown"), unknown("absent"), "right operand of +: expected int, got bool", unresolved("v"))
+		unknown("unknown"), unknown("absent"), `cannot assign to parameter "a"`, "right operand of +: expected int, got bool", unresolved("v"))
 	walkProgram(t, program, func(e ast.Expression) {
 		if e.GetType() == nil {
 			t.Errorf("unannotated %T at %+v", e, e.GetSpan())

@@ -1,0 +1,7 @@
+calc(x: int) returns r: int {
+    r = (x + 2) * 3 - 4 / 2;
+}
+
+main() returns r: int {
+    r = calc(5) + 2 * 3;
+}

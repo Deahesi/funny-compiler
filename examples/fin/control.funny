@@ -1,0 +1,12 @@
+sumTo(n: int) returns r: int uses i {
+    i = 0;
+    r = 0;
+    while (i < n) invariant r == i * (i + 1) / 2 {
+        i = i + 1;
+        if (i == 3) r = r + 100; else r = r + i;
+    }
+}
+
+main() returns r: int {
+    r = sumTo(5);
+}

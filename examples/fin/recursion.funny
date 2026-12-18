@@ -1,0 +1,14 @@
+fact(n: int) returns r: int {
+    if (n <= 1) r = 1;
+    else r = n * fact(n - 1);
+}
+
+fib(n: int) returns r: int {
+    if (n < 2) r = n;
+    else r = fib(n - 1) + fib(n - 2);
+}
+
+main() returns f: int, b: int {
+    f = fact(5);
+    b = fib(10);
+}

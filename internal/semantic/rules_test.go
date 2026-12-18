@@ -37,19 +37,38 @@ func TestDeclarationVisibility(t *testing.T) {
 	}
 }
 
+func TestParameterImmutability(t *testing.T) {
+	for _, tc := range []struct {
+		name, input string
+		want        []string
+	}{
+		{"scalar parameter", "f(x: int) returns r: int { x = 1; r = 0; }", []string{`cannot assign to parameter "x"`}},
+		{"array parameter update", "f(a: int[]) returns r: int { a[0] = 1; r = 0; }", []string{`cannot assign to parameter "a"`}},
+		{"array parameter nested update", "f(a: int[]) returns r: int { a[0][1] = 1; r = 0; }", []string{"updated array: expected int[], got int", `cannot assign to parameter "a"`}},
+		{"copy then update is allowed", "f(a: int[]) returns r: int[] { r = a; r[0] = 1; }", nil},
+		{"local copy of array parameter is writable", "f(a: int[]) returns r: int[] uses b: int[] { b = a; b[0] = 1; r = b; }", nil},
+	} {
+		t.Run(tc.name, func(t *testing.T) { check(t, tc.input, tc.want...) })
+	}
+}
+
 func TestDuplicateVariables(t *testing.T) {
-	for _, tc := range []struct{ name, header, body, duplicate string }{
-		{"parameters", "f(x: int, x: bool) returns r: int", "r = x;", "x"},
-		{"results", "f() returns r: int, r: int", "r = 1;", "r"},
-		{"locals", "f() returns r: int uses x: int, x: int", "x = 1; r = x;", "x"},
-		{"parameter result", "f(x: int) returns x: int", "x = 1;", "x"},
-		{"parameter local", "f(x: int) returns r: int uses x: int", "r = x;", "x"},
-		{"result local", "f() returns r: int uses r: int", "r = 1;", "r"},
+	for _, tc := range []struct {
+		name, header, body, duplicate string
+		extra                         []string
+	}{
+		{"parameters", "f(x: int, x: bool) returns r: int", "r = x;", "x", nil},
+		{"results", "f() returns r: int, r: int", "r = 1;", "r", nil},
+		{"locals", "f() returns r: int uses x: int, x: int", "x = 1; r = x;", "x", nil},
+		{"parameter result", "f(x: int) returns x: int", "x = 1;", "x", []string{`cannot assign to parameter "x"`}},
+		{"parameter local", "f(x: int) returns r: int uses x: int", "r = x;", "x", nil},
+		{"result local", "f() returns r: int uses r: int", "r = 1;", "r", nil},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			input := tc.header + " { " + tc.body + " }"
 			start := strings.Index(input, tc.duplicate+":")
-			check(t, input, fmt.Sprintf("duplicate declaration %q (previous declaration at 1:%d)", tc.duplicate, start+1))
+			want := append([]string{fmt.Sprintf("duplicate declaration %q (previous declaration at 1:%d)", tc.duplicate, start+1)}, tc.extra...)
+			check(t, input, want...)
 		})
 	}
 }

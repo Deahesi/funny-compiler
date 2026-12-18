@@ -1,0 +1,5 @@
+grow() returns first: int[], grown: int[] {
+    first[0] = 42;
+    grown[0] = 42;
+    grown[3] = 17;
+}

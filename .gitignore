@@ -1,2 +1,5 @@
 # Артефакты верификатора Spin (HW5): pan.c/pan/pan_bfs, трейлы и логи сборки
 examples/hw5/.build/
+
+# Артефакт сборки рантайм-JAR
+runtime/build/
